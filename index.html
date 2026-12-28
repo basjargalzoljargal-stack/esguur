@@ -1,0 +1,24 @@
+<!DOCTYPE html><html lang="mn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Эсгүүр</title>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="base.css">
+<style>main{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;align-items:center;max-width:1040px;margin:auto;padding:24px;gap:48px}main img{width:100%;border-radius:22px;display:block}form button{width:100%;margin-top:22px}
+@media(max-width:720px){main{grid-template-columns:1fr;gap:20px;align-content:start}main img{height:34vh;object-fit:cover;object-position:50% 30%}h1{font-size:34px}}</style></head>
+<body><main><img src="hero.webp" alt="Хүүхдийн цахилгаантай худи" width="600" height="800"><div><h1>Эсгүүр</h1><p id="t">Өөрийн хэмжээгээр эсгүүр гаргаж, хувцсаа оёорой.</p>
+<p id="w" role="status">Түр хүлээнэ үү…</p>
+<form id="f" hidden><label for="n">Нэвтрэх нэр</label><input id="n" autocomplete="username" autocapitalize="none" required><label for="c">Нууц код</label><input id="c" type="password" autocomplete="current-password" autocapitalize="none" required><button>Нэвтрэх</button></form>
+<button id="r" hidden>Дахин оролдох</button><p class="err" id="e" role="alert"></p></div></main>
+<script src="config.js"></script><script src="common.js"></script><script>
+{const $=i=>document.getElementById(i),MSG={bad:'Нэр эсвэл код буруу байна.',off:'Энэ эрхийг хаасан байна. Эрх өгсөн хүнтэйгээ холбогдоорой.',wait:'Олон удаа буруу оруулсан байна. 15 минутын дараа оролдоно уу.',net:'Интернэт холболтоо шалгаад дахин оролдоно уу.'},say=c=>$('e').textContent=c?MSG[c]||'Одоо нэвтэрч чадсангүй. Түр хүлээгээд дахин оролдоно уу.':'';
+const form=()=>{$('w').hidden=$('r').hidden=true;$('f').hidden=false};
+async function enter(){$('f').hidden=$('r').hidden=true;$('w').hidden=false;
+ const m=await call('me');if(localStorage.getItem('esgs.uid')!==String(m.id)){await wipe();localStorage.setItem('esgs.uid',m.id)}
+ if(m.state)for(const k of KEYS)if(m.state[k]!=null){let v=m.state[k];if(k==='esg.s'){let o={};try{o=JSON.parse(localStorage.getItem(k))||{}}catch(e){}v=Object.assign({},v,o.mine?{mine:o.mine}:{},o.ph?{ph:o.ph}:{})}localStorage.setItem(k,JSON.stringify(v))}
+ if(location.hash==='#admin'&&m.admin){location.replace('admin.html');return}
+ const z=typeof DecompressionStream==='function',r=await fetch(z?'a.bin':'b.bin',{cache:'no-cache'});if(!r.ok)throw{code:'net'};
+ const k=await crypto.subtle.importKey('raw',Uint8Array.from(atob(m.key),c=>c.charCodeAt(0)),'AES-GCM',false,['decrypt']),b=await r.arrayBuffer();
+ let t=await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},k,b.slice(12));if(z)t=await new Response(new Blob([t]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
+ const d=JSON.parse(new TextDecoder().decode(t));window.ESGF=d.f;window.ESGU={name:m.name,admin:m.admin};document.open();document.write(d.h);document.close()}
+const go=()=>enter().catch(e=>{const c=e&&e.code;if(c==='auth'){localStorage.removeItem(TK);form();return}$('w').hidden=true;$('r').hidden=false;say(c||'x')});
+$('r').onclick=()=>{say();go()};
+$('f').onsubmit=async e=>{e.preventDefault();say();const b=$('f').querySelector('button');b.disabled=true;try{localStorage.setItem(TK,(await call('login',{name:$('n').value,code:$('c').value})).token);$('c').value='';go()}catch(x){say(x&&x.code||'x')}b.disabled=false};
+if(!window.crypto||!crypto.subtle){$('w').textContent='Энэ хөтөч дээр ажиллахгүй байна. Chrome эсвэл Safari-гаар нээнэ үү.'}else if(tok())go();else form();}
+</script></body></html>
