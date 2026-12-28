@@ -1,7 +1,9 @@
-:root{color-scheme:only light;--bg:#fffaf8;--field:#ffd9cd;--line:#f0d8d1;--ink:#38132e;--mute:#7b566a;--band:#a81c5c;--hi:#b3170f}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Onest,system-ui,"Segoe UI",Roboto,sans-serif}
-h1{margin:0 0 6px;font-size:40px;line-height:1.1;font-weight:800}p{margin:0 0 14px}
-label{display:block;font-weight:600;margin:14px 0 6px}input{width:100%;font:inherit;color:inherit;padding:13px 14px;border:2px solid var(--line);border-radius:12px;background:#fff}
-button{font:inherit;font-weight:700;cursor:pointer;border:0;border-radius:12px;padding:13px 20px;background:var(--band);color:#fff}button:disabled{opacity:.6}
-button.alt{background:var(--field);color:var(--ink)}:focus-visible{outline:3px solid var(--band);outline-offset:2px}
-.err{color:var(--hi);font-weight:600;min-height:1.5em;margin:14px 0 0}.mute{color:var(--mute)}[hidden]{display:none!important}
+:root{color-scheme:only light;--bg:#fff;--field:#f8ebf0;--line:#e8cdd8;--ink:#35102a;--mute:#74506a;--band:#a81c5c;--hi:#b3170f;--ok:#1f6b43;--tape:#ffc93c}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Onest,system-ui,"Segoe UI",Roboto,sans-serif}
+h1{margin:0 0 6px;font-size:34px;line-height:1.12;font-weight:800;text-wrap:balance}h2{margin:0 0 8px;font-size:22px;line-height:1.2}p{margin:0 0 14px}
+label{display:block;font-weight:600;margin:14px 0 6px}input,select{width:100%;font:inherit;color:inherit;padding:12px 14px;border:2px solid var(--line);border-radius:12px;background:#fff}
+button,.btn{font:inherit;font-weight:700;cursor:pointer;border:0;border-radius:12px;padding:13px 20px;background:var(--band);color:#fff;text-decoration:none;display:inline-block;text-align:center}button:disabled{opacity:.6}
+button.alt,.btn.alt{background:var(--field);color:var(--ink)}:focus-visible{outline:3px solid var(--band);outline-offset:2px}
+a{color:var(--band)}.err{color:var(--hi);font-weight:600;min-height:1.5em;margin:14px 0 0}.mute{color:var(--mute)}[hidden]{display:none!important}
+.brand{display:inline-flex;align-items:center;gap:12px;color:#fff;text-decoration:none;font:600 34px/1 "Playfair Display",Georgia,serif}.brand img{display:block;width:64px;height:64px}
+.bar{background:var(--band);color:#fff}.bar>div{display:flex;align-items:center;gap:18px;margin:auto;padding:8px 20px}.bar a:not(.brand){color:#fff;font-weight:600}.bar .sp{flex:1}.bar :focus-visible{outline-color:#fff}
