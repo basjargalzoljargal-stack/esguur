@@ -1,6 +1,0 @@
-/cat/*
-  Cache-Control: public, max-age=86400
-/tx/*
-  Cache-Control: public, max-age=86400
-/g/*
-  Cache-Control: public, max-age=86400
